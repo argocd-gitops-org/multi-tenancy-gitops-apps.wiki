@@ -62,3 +62,26 @@ spec:
     - create-customer-serverconf.yaml
     - create-customer-policy
 ```
+
+`https://github.com/argocd-gitops-org/create-customer/blob/master/pipeline_properties.yaml`
+```
+integrationServer:
+  baseImage: cp.icr.io/cp/appc/ace-server-prod@sha256:f9b2b5e385f462d60a3fedf2aa7366b3bc304e971c89fafe6425cf2949a472c6
+  project:
+    - createcustomer
+    - createcustomerJava
+  applicationName: createcustomerrestcallingws
+  releaseName: create-customer-details-rest
+  license:
+    license: L-KSBM-C37J2R
+    use: CloudPakForIntegrationNonProduction
+  service:
+    endpointType: http
+  version: 12.0.1.0-r3
+  configurations:
+    serverconf:
+      - create-customer-serverconf.yaml
+    policyproject:
+      - create-customer-policy
+
+```
